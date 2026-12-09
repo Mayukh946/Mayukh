@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f7f9"><meta name="description" content="Maynova Store — private, browser-based tools for files, media and play.">
-<title>Maynova Store</title>
+<title>Maynova Store</title><link rel="manifest" href="./manifest.webmanifest">
 <style>
 :root{color-scheme:light;--bg:#f6f7f9;--panel:#fff;--ink:#18202b;--muted:#687386;--line:#e5e8ee;--accent:#315efb;--soft:#edf1ff;--shadow:0 12px 40px #17233a0b}
 [data-theme=dark]{color-scheme:dark;--bg:#11151c;--panel:#1a202a;--ink:#edf1f7;--muted:#9aa6b8;--line:#2b3442;--accent:#8ba4ff;--soft:#252f4a;--shadow:0 12px 40px #0003}
@@ -60,4 +60,5 @@ async function gzipText(){try{let {f,s}=await readText();if(!('CompressionStream
 const chess=['♜','♞','♝','♛','♚','♝','♞','♜'];let rows=[chess,['♟','♟','♟','♟','♟','♟','♟','♟'],[],[],[],[],['♙','♙','♙','♙','♙','♙','♙','♙'],['♖','♘','♗','♕','♔','♗','♘','♖']];document.querySelector('#chess').innerHTML=rows.flat().map(x=>'<div class="sq">'+(x||'')+'</div>').join('');
 let player=0;document.querySelector('#roll').onclick=()=>{let n=1+Math.floor(Math.random()*6);document.querySelector('#dice').textContent='🎲 '+n;player=(player+1)%4;document.querySelector('#turn').textContent=['Red','Green','Yellow','Blue'][player]+"'s turn";};
 document.querySelector('#media').onchange=e=>{let files=[...e.target.files];let pv=document.querySelector('#preview'),tl=document.querySelector('#timeline');pv.innerHTML='';tl.innerHTML='';files.forEach((f,i)=>{let u=URL.createObjectURL(f),el;if(f.type.startsWith('video/')){el=document.createElement('video');el.controls=true;el.src=u;el.style.maxWidth='100%';el.style.maxHeight='300px'}else if(f.type.startsWith('audio/')){el=document.createElement('audio');el.controls=true;el.src=u}else if(f.type.startsWith('image/')){el=document.createElement('img');el.src=u;el.style.maxWidth='100%';el.style.maxHeight='260px'}if(el)pv.append(el);let clip=document.createElement('div');clip.className='clip';clip.textContent=(i+1)+'. '+f.name;tl.append(clip)})};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
