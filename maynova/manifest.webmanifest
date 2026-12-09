@@ -1,0 +1,10 @@
+{
+  "name": "Maynova Store",
+  "short_name": "Maynova",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "description": "Private browser-based tools for files, media and play.",
+  "icons": []
+}
